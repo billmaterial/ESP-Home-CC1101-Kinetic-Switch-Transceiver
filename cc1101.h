@@ -3,7 +3,10 @@
 #include "esphome/core/component.h"
 #include "esphome/components/sensor/sensor.h"
 #include "esphome/components/spi/spi.h"
-#include "esphome/components/remote_base/rc_switch_protocol.h"
+// #include "esphome/components/remote_base/rc_switch_protocol.h"
+#include "esphome/core/automation.h"
+#include "esphome/core/hal.h"
+#include "esphome/core/helpers.h"
 #include "esphome/components/voltage_sampler/voltage_sampler.h"
 
 namespace esphome {
@@ -96,24 +99,26 @@ class CC1101 : public PollingComponent,
 
 template<typename... Ts> class BeginTxAction : public Action<Ts...>, public Parented<CC1101> {
  public:
-  void play(Ts... x) override { this->parent_->begin_tx(); }
+  void play(const Ts &...x) override { this->parent_->begin_tx(); }  // BeginTxAction
+  // void play(Ts... x) override { this->parent_->begin_tx(); }
 };
 
 template<typename... Ts> class EndTxAction : public Action<Ts...>, public Parented<CC1101> {
  public:
-  void play(Ts... x) override { this->parent_->end_tx(); }
+  void play(const Ts &...x) override { this->parent_->end_tx(); }    // EndTxAction
+  // void play(Ts... x) override { this->parent_->end_tx(); }
 };
 
-template<typename... Ts> class CC1101RawAction : public remote_base::RCSwitchRawAction<Ts...>, public Parented<CC1101> {
- protected:
-  void play(Ts... x) override {
-    this->parent_->begin_tx();
-    remote_base::RCSwitchRawAction<Ts...>::play(x...);
-    this->parent_->end_tx();
-  }
+// template<typename... Ts> class CC1101RawAction : public remote_base::RCSwitchRawAction<Ts...>, public Parented<CC1101> {
+//  protected:
+//   void play(Ts... x) override {
+//     this->parent_->begin_tx();
+//     remote_base::RCSwitchRawAction<Ts...>::play(x...);
+//     this->parent_->end_tx();
+//   }
 
- public:
-};
+//  public:
+// };
 
 }  // namespace cc1101
 }  // namespace esphome
