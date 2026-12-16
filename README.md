@@ -1,4 +1,4 @@
-# IMPORTANT
+# IMPORTANT Updated for ESPHome 2026.12.0
 --> make sure to copy all files  `__init__.py`
 `cc1101.h`
 `cc1101.cpp`
